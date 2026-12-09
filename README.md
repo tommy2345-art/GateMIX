@@ -92,6 +92,22 @@ All numbers are in [results/m4_metrics.json](results/m4_metrics.json).
 
 The four evaluation panels are generated from `results/s669_predictions_m4.tsv` by `tools/make_figures.py`, which asserts that the recomputed MAE, PCC and SCC match the published JSON before writing anything; the architecture diagram comes from `tools/make_architecture.py`.
 
+## Comparison with published methods
+
+![Published comparison](results/figures/published_comparison.png)
+
+Hatched bars are the values reported by the other methods; the solid bar is this repository. Everything is scored on the **same 669 mutations**: the S669 table here is byte-identical to the official DDGemb release (SHA256 match), with position, WT and MT agreeing on all 669 records and ΔΔG differing by 0.
+
+| method | Direct PCC | Total PCC | Direct MAE | Total MAE |
+|---|---:|---:|---:|---:|
+| PROSTATA (reported) | 0.49 | 0.65 | 1.00 | 1.00 |
+| DDGemb (reported) | 0.53 | 0.68 | 0.99 | 0.99 |
+| **GateMIX-Prior** | **0.5616** | **0.6953** | **0.9532** | **0.9555** |
+
+**What this is and is not.** The comparison is on identical inputs, but the published numbers are two-decimal aggregates and no per-sample predictions were released, so it is a cross-paper point-estimate comparison, not a paired test; no significance is claimed. The published values are quoted from Table 2 of the DDGemb paper and were not re-derived here.
+
+The full module — protocol definition, the reason Total PCC exceeds Direct PCC, the verification checklist and the reproduction commands — is in [docs/COMPARISON.md](docs/COMPARISON.md).
+
 ## Quick start
 
 ```bash

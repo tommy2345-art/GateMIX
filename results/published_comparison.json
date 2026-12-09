@@ -1,0 +1,43 @@
+{
+  "benchmark": {
+    "name": "S669",
+    "records": 669,
+    "unique_mutations": 652,
+    "proteins": 87,
+    "families": 79,
+    "protocol": "five-fold equal-weight ensemble; direct / reverse / total",
+    "identity_check": "results/official_data_provenance.json"
+  },
+  "measured": {
+    "method": "GateMIX-Prior",
+    "source": "results/m4_metrics.json (this repository)",
+    "precision": "4 decimals",
+    "direct": {"pcc": 0.5616, "mae": 0.9532, "rmse": 1.3739},
+    "reverse": {"pcc": 0.5640, "mae": 0.9578, "rmse": 1.3784},
+    "total": {"pcc": 0.6953, "mae": 0.9555, "rmse": 1.3762}
+  },
+  "published": [
+    {
+      "method": "DDGemb",
+      "source": "Savojardo et al., Bioinformatics 2025, Table 2",
+      "precision": "2 decimals",
+      "direct": {"pcc": 0.53, "mae": 0.99},
+      "reverse": {"pcc": 0.52, "mae": 0.99},
+      "total": {"pcc": 0.68, "mae": 0.99}
+    },
+    {
+      "method": "PROSTATA",
+      "source": "Savojardo et al., Bioinformatics 2025, Table 2",
+      "precision": "2 decimals",
+      "direct": {"pcc": 0.49, "mae": 1.00},
+      "reverse": null,
+      "total": {"pcc": 0.65, "mae": 1.00}
+    }
+  ],
+  "caveats": [
+    "Published values are two-decimal aggregates; no per-sample predictions were released, so this is a cross-paper comparison on identical inputs, not a paired test.",
+    "No significance is claimed and none can be computed without per-sample predictions from the other methods.",
+    "The quoted published values were taken from Table 2 as reported; they were not re-derived in this repository.",
+    "Total rows (1338) come from 669 experiments and are not independent samples."
+  ]
+}
