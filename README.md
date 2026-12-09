@@ -19,6 +19,8 @@ This repository releases **GateMIX-Prior (M4)**, the configuration with the best
 
 ## How it works
 
+![Architecture](results/figures/architecture.png)
+
 ```
 sequence ──► frozen ESM-2 (layer 33, 1280-d) ──► three BiGRU branches (wt / mut / diff)
                                                         │
@@ -55,6 +57,26 @@ Full architecture details, including the gate variant that is *not* released, ar
 `anti_ratio = Σ|p_forward + p_reverse| / Σ(|p_forward| + |p_reverse|)`. Because ΔΔG(A→B) = −ΔΔG(B→A), a small value means the model is self-consistent when the mutation direction is reversed. A correlation between forward and reverse predictions is **not** a substitute: it stays near −1 even when the two directions differ by a scale factor.
 
 All numbers are in [results/m4_metrics.json](results/m4_metrics.json).
+
+### On the external benchmark
+
+**Prediction vs measurement.** Hexagons are mutation counts (log scale). The dashed line is the identity; the solid line is the least-squares fit of measured on predicted. The fit is close to identity (slope 1.02) but the predictions are compressed: predicted SD 0.90 against measured SD 1.63, which is where most of the MAE comes from.
+
+![Predicted vs measured](results/figures/s669_pred_vs_true.png)
+
+**Where the error sits.** The model is accurate on small effects and degrades on large ones: MAE 0.38 below 0.5 kcal/mol, 1.51 in the 2–4 bin and 3.74 above 4 kcal/mol (only 28 mutations). Large effects are both rarer and harder.
+
+![Error by effect size](results/figures/s669_error_by_magnitude.png)
+
+**Directional consistency.** Because ΔΔG(A→B) = −ΔΔG(B→A), a well-behaved model should map a forward prediction to its mirror. The cloud hugs the mirror line: `anti_ratio` 0.053 means the sum f+r retains only ~5 % of the total predicted magnitude. A correlation of −0.99 alone would not prove this — the residual is what matters.
+
+![Directional consistency](results/figures/s669_antisymmetry.png)
+
+**Residuals.** Mean residual +0.24 kcal/mol: the model under-predicts destabilisation slightly.
+
+![Residuals](results/figures/s669_residuals.png)
+
+The four evaluation panels are generated from `results/s669_predictions_m4.tsv` by `tools/make_figures.py`, which asserts that the recomputed MAE, PCC and SCC match the published JSON before writing anything; the architecture diagram comes from `tools/make_architecture.py`.
 
 ## Quick start
 
