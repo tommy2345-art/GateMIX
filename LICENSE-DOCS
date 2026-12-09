@@ -1,0 +1,13 @@
+Documentation, data tables, figures and result files in this repository are
+licensed under the Creative Commons Attribution 4.0 International License.
+
+You may share and adapt them for any purpose, provided you give appropriate
+credit to the author (Huang, Guanyu) and indicate if changes were made.
+
+Full text: https://creativecommons.org/licenses/by/4.0/legalcode
+
+Scope: `docs/`, `data/`, `results/`, `configs/`, `README.md`, `CITATION.cff`.
+Code (`src/`, `tools/`, `tests/`) is MIT licensed, see `LICENSE`.
+
+The feature tables redistribute derived data from ProTherm and ThermoMutDB;
+those databases keep their own terms, and users should attribute them as well.
