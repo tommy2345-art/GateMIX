@@ -1,0 +1,10 @@
+{
+  "generated": "2026-12-05T01:55:07+01:00",
+  "protocol": "verified_p25",
+  "outputs": {
+    "homology_groups.tsv": "c4e79f0eea83bbd640bd2af0e5a787b34a1abb007de45bef788833300e05c82f",
+    "verified_folds.tsv": "35df29ab1eec433d26d354b74a1c36b8634d42b44d25791d1904cebb1b7a5185",
+    "external_eligibility.tsv": "abad7783a6dea262f8e8fad84b08c062680a766461b9b9c28bd2dc226647cb88",
+    "fold_summary.tsv": "e9cd1a34a32ed2f08029c34ee0ee5f16bc8d2feff0069ef4e970276194ddb4cf"
+  }
+}

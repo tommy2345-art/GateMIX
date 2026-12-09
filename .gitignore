@@ -1,0 +1,37 @@
+﻿# data & artefacts (regenerated)
+data/processed/
+data/sequences/
+data/structures/
+data/residue_mappings/
+features/
+checkpoints/
+experiments/
+
+# model binaries
+*.pt
+*.pth
+*.npy
+*.npz
+*.h5
+
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# os / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# secrets
+.env
+.env.*
+*.pem
+*.key
+
+# logs
+*.log

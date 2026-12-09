@@ -1,0 +1,38 @@
+# GateMIX-Prior (M4) — the released configuration
+# This file is the single source of truth for the published model.
+# It is kept in sync with MODELS["M4"] in src/train_stage5.py; tests/test_model.py
+# fails if the two disagree.
+
+model:
+  name: M4
+  family: GateMIX
+  variant: Prior
+  dim: 1280            # frozen ESM-2 layer-33 embedding
+  hidden: 128          # per-direction BiGRU hidden size
+  local_dim: 256       # local slice projection (mut*; wt-mut and mut*wt inputs)
+  local_mode: diff_prod
+  n_priors: 8
+  use_prior: true
+  use_gate: false      # M4 has no gate; the gate variant is M5
+  head: 1040
+  prior_columns: [llr, rsa, ss_h, ss_e, ss_c, delta_v, delta_h, plddt]
+  prior_signs: [-1, 1, 1, 1, 1, -1, -1, 1]
+
+training:
+  optimizer: adamw
+  lr: 5.0e-4
+  weight_decay: 1.0e-4
+  batch_size: 4
+  max_epochs: 60
+  early_stopping_patience: 12
+  seed: 42
+  target_scale: 5.0
+  antisymmetry:
+    loss: mean((p_forward + p_reverse)^2)
+    lambda_max: 0.2
+    lambda_per_epoch: 0.02
+
+evaluation:
+  outer_folds: 5
+  main_metric: mae
+  antisymmetry_metric: anti_ratio

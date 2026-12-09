@@ -1,0 +1,36 @@
+{
+  "model": "M4",
+  "display_name": "GateMIX-Prior",
+  "seed": 42,
+  "s2450": {
+    "n": 2450,
+    "mae": 0.953453,
+    "pcc": 0.564417,
+    "scc": 0.573088,
+    "rmse": 1.280263,
+    "r2": 0.246401,
+    "bias": 0.378176,
+    "projected_mae": 0.940397,
+    "anti_mae": 0.259169,
+    "family_macro_mae": 1.058473
+  },
+  "s669": {
+    "n": 669,
+    "unique_mutations": 652,
+    "mae": 0.953208,
+    "pcc": 0.561624,
+    "scc": 0.612396,
+    "rmse": 1.373912,
+    "r2": 0.293687,
+    "bias": 0.240390,
+    "projected_mae": 0.954328,
+    "anti_mae": 0.087124,
+    "anti_ratio": 0.053422,
+    "family_macro_mae": 1.158187,
+    "protein_macro_mae": 1.227400,
+    "unique_mutation_mae": 0.963800,
+    "total_mae": 0.955505,
+    "total_pcc": 0.695343
+  },
+  "note": "Forward-direction metrics; S669 is a five-fold equal-weight ensemble. Family macro MAE uses 79 S669 families / 96 S2450 families."
+}

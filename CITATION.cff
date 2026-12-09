@@ -1,0 +1,23 @@
+﻿cff-version: 1.2.0
+message: "If you use GateMIX, please cite this repository."
+title: "GateMIX: a multimodal model for protein mutation stability prediction"
+abstract: >-
+  GateMIX predicts the folding free energy change of single point mutations by
+  combining frozen ESM-2 embeddings, ProteinMPNN log-likelihood ratios and
+  eight explicit physicochemical descriptors in a bidirectional GRU with a
+  local mutation-site branch. Released variant M4 (GateMIX-Prior) reaches
+  MAE 0.9532 and PCC 0.5616 on the external S669 benchmark.
+authors:
+  - family-names: Huang
+    given-names: Guanyu
+    alias: tommy2345-art
+    affiliation: "Bioengineering, Chongqing University"
+version: 1.0.0
+date-released: "2026-12-09"
+license: MIT
+keywords:
+  - protein stability
+  - ddG prediction
+  - ESM-2
+  - ProteinMPNN
+  - deep learning

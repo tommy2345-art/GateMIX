@@ -1,0 +1,5 @@
+model	family	mae	pcc	scc	family_macro_mae	note
+M4	GateMIX-Prior	0.9532	0.5616	0.6124	1.1582	released model
+C4P-GR	grouped ridge with 8 priors	0.9550	0.5462	0.5941	1.1986	linear baseline
+B07-paired	paired MLP	0.9566	0.5444	0.5722	1.2233	strong baseline
+M5	GateMIX-Gate	0.9698	0.5550	0.6070	1.1666	gate variant (not released)
