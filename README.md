@@ -38,6 +38,8 @@ mutation site ──► local slice ──► 256-d projection ◄────�
 - **Physical descriptors.** RSA, three secondary-structure states, van der Waals volume change, hydropathy change and pLDDT. Each has a missing-value mask, so incomplete structures degrade gracefully.
 - **Head.** The 1040-d concatenation goes through 256 → 128 → 1.
 
+Only the head and the projection layers are trained: **4,204,545 parameters** on top of the frozen 650 M encoder (counted from the instantiated model, not estimated).
+
 Full architecture details, including the gate variant that is *not* released, are in [docs/MODEL_CARD.md](docs/MODEL_CARD.md).
 
 ## Results
