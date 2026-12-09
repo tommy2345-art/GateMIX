@@ -130,9 +130,11 @@ python src/features/extract_esm2.py
 # 3. train GateMIX-Prior on fold 0 of the five-fold split
 python src/train_stage5.py --model M4 --fold 0
 
-# 4. evaluate on S669
+# 4. evaluate on S669 (uses the shipped five-fold predictions; no ESM cache needed)
 python tools/s669_evaluate_v2.py --model M4
 ```
+
+Step 4 runs in a few seconds and reproduces the published Direct / Reverse / Total numbers from the 75 files in `results/s669/predictions/`: it checks that each model has exactly five fold files, that every fold covers the 669 records, and that the ensemble is well formed. Omit `--model` to evaluate all 15 configurations.
 
 See [docs/TRAINING.md](docs/TRAINING.md) for the full pipeline and hardware notes.
 
@@ -165,7 +167,9 @@ Code: MIT. Data tables and results: CC BY 4.0. See [LICENSE](LICENSE) and [LICEN
 
 ## Limitations
 
+- **S669 informed the choice of M4**: 15 configurations were compared on it, so it is not an untouched test set and the numbers are optimistic for unseen proteins.
+- One external benchmark only; external evaluation uses a single seed (42) with a five-fold ensemble.
+- Predictions are compressed towards zero (predicted SD 0.90 vs measured 1.63); large destabilising effects are under-predicted.
 - Trained and evaluated on mutation-level data; it does not model multi-point or epistatic effects.
 - Prior features come from static structures; flexible loops and disorder are poorly described.
-- External evaluation uses a single seed (42) with a five-fold ensemble.
 - The model is a research prototype; do not use it as the sole basis for engineering decisions.

@@ -25,7 +25,7 @@ On 2026-12-09 the four files at <https://ddgemb.biocomp.unibo.it/datasets/> were
 | `S669.fasta` | SHA256 identical, 87 sequences |
 | `S2450.fasta` | SHA256 identical, 115 sequences |
 
-Field-level alignment of the 669 S669 records: position, wild type and mutant match 1.0000, `ΔΔG` maximum absolute difference 0.0. Nineteen official identifiers carry a `WT<pos><mut>` suffix in the `PDB` column; the internal master keeps that suffix, which is why a raw string comparison matches 97.2 % until the suffix is stripped.
+Field-level alignment of the 669 S669 records: position, wild type and mutant match 1.0000, `ΔΔG` maximum absolute difference 0.0. Nineteen identifiers carry a `WT<pos><mut>` suffix in the `PDB` column; both files keep that suffix, so raw identifier comparison and consistently-stripped comparison both match 1.0000. (A mixed comparison — official stripped, master not — gives 0.9716; that number appears in the provenance file only to explain its origin.)
 
 Hashes and counts are stored in `results/official_data_provenance.json`. This means the benchmark is the official DDGemb release, not a re-derived variant — the comparison in the README is on the same 669 mutations.
 

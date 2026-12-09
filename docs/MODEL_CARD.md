@@ -8,7 +8,7 @@
 | Task | Regression of ΔΔG (kcal/mol) for single point mutations |
 | Input | protein sequence, mutation site (WT → MUT), 8 structural priors |
 | Output | one scalar per mutation |
-| Parameters | ~2.0 M trainable on top of a frozen 650 M ESM-2 encoder |
+| Parameters | 4,204,545 trainable on top of a frozen 650 M ESM-2 encoder (counted, not estimated) |
 | Released | v1.0.0 (2026-12) |
 | Licence | MIT (code), CC BY 4.0 (results) |
 
@@ -94,10 +94,12 @@ The missing-pLDDT subset is small and not exchangeable with the rest; treat the 
 ## Limitations
 
 1. Static structures only; flexible regions are approximated by pLDDT.
-2. One external benchmark (S669); repeated use makes it a tuning set over time.
-3. Single seed for the external ensemble.
-4. No calibrated uncertainty; the output is a point estimate.
-5. Performance on enzymes with few homologues is untested.
+2. **S669 informed the choice of M4.** Fifteen configurations were compared on it, so it is no longer an untouched test set; the reported numbers are an optimistic estimate of generalisation to unseen proteins.
+3. **Only one external benchmark**, and it has no held-out split that was never looked at.
+4. **Single seed** for the external ensemble; no seed-variance interval is reported for the released numbers.
+5. No calibrated uncertainty; the output is a point estimate.
+6. Performance on enzymes with few homologues is untested.
+7. Predictions are compressed towards zero (predicted SD 0.90 vs measured 1.63), so large destabilising effects are under-predicted.
 
 ## Maintenance
 

@@ -7,7 +7,7 @@
       "bytes": 13910,
       "rows": 669,
       "unique_mutations": 652,
-      "note": "byte-identical to data/raw/ddgemb/S669.tsv in the internal archive"
+      "note": "byte-identical to the copy used for the frozen predictions"
     },
     "S2450.tsv": {
       "sha256": "1dfc63c6b30797be07174e7f617f031c6bcd701aa62b01769d46d050c0454ae8",
@@ -15,11 +15,11 @@
       "rows": 2450
     },
     "S669.fasta": {
-      "sha256_verified": true,
+      "sha256": "identical to the local copy",
       "sequences": 87
     },
     "S2450.fasta": {
-      "sha256_verified": true,
+      "sha256": "identical to the local copy",
       "sequences": 115
     }
   },
@@ -29,8 +29,11 @@
     "wt_match": 1.0,
     "mt_match": 1.0,
     "ddg_max_abs_diff": 0.0,
-    "protein_id_match_after_suffix_strip": 0.9716,
-    "ids_with_wt_suffix": 19
+    "protein_id_raw_match": 1.0,
+    "protein_id_match_after_stripping_both_sides": 1.0,
+    "protein_id_match_stripped_official_vs_raw_master": 0.9716,
+    "ids_with_wt_suffix": 19,
+    "comment": "Both files keep the same 19 'WT<pos><mut>' suffixed identifiers, so raw and both-stripped comparisons are 1.0000. The 0.9716 value corresponds to the mixed comparison (official stripped, master not stripped) and is reported only to explain where that number came from."
   },
-  "conclusion": "The S669 and S2450 tables used here are the official DDGemb releases, not a re-derived variant. 19 official identifiers carry a 'WT<pos><mut>' suffix in the PDB column; the internal master keeps that suffix, which explains the 2.8% identifier mismatch when comparing raw strings."
+  "conclusion": "The S669 and S2450 tables used here are the official DDGemb releases, not a re-derived variant. All 669 records agree on position, wild type, mutant and DDG; identifiers agree exactly in both raw and consistently-stripped comparisons."
 }

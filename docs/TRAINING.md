@@ -24,7 +24,7 @@ Steps 3-6 require external resources (ESM-2 weights, ProteinMPNN, PDB/AlphaFold 
 | Weight decay | 1e-4 |
 | Batch size | 4 |
 | Max epochs | 60 |
-| Early stopping | patience 12 on validation PCC |
+| Early stopping | patience 12 on inner-validation MAE |
 | Target scaling | dG / 5.0 |
 | Seed | 42 |
 | Loss | 0.5 * [MSE(p_f, y) + MSE(p_r, -y)] + lambda * mean((p_f + p_r)^2) |
@@ -38,7 +38,7 @@ Steps 3-6 require external resources (ESM-2 weights, ProteinMPNN, PDB/AlphaFold 
 
 ## Hardware
 
-Reference run: RTX 3060 Laptop (6 GB), WSL2, Python 3.10, PyTorch 2.5.1 + CUDA 12.4. The ESM-2 encoder is run offline and frozen; only the ~2 M-parameter head is trained.
+Reference run: RTX 3060 Laptop (6 GB), WSL2, Python 3.10, PyTorch 2.5.1 + CUDA 12.4. The ESM-2 encoder is run offline and frozen; only the 4,204,545-parameter head is trained.
 
 ## Reproducing the released numbers
 

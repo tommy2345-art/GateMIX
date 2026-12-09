@@ -2,6 +2,7 @@
 """Audited S669 evaluation v2: strict 5-fold integrity + full paired statistics."""
 from __future__ import annotations
 
+import argparse
 import json
 import sys
 from pathlib import Path
@@ -143,11 +144,25 @@ def ratio_boot(a, b, fmap, reps=2000, seed=42):
 
 
 def main() -> int:
+    ap = argparse.ArgumentParser(
+        description="Aggregate the shipped five-fold S669 predictions into "
+                    "ensemble metrics, paired statistics and an integrity report.")
+    ap.add_argument("--model", default=None,
+                    help="evaluate a single model (e.g. M4); default: all 15")
+    args = ap.parse_args()
+    if args.model is not None and args.model not in MODELS:
+        ap.error(f"unknown model {args.model!r}; choose from {', '.join(MODELS)}")
+    models = [args.model] if args.model else MODELS
+    if args.model:
+        OUT_GLOB_DEEP = PRED.glob(f"deep_{args.model}_fold*.tsv")
+        if not list(OUT_GLOB_DEEP) and not list(PRED.glob(f"baseline_{args.model}_fold*.tsv")):
+            ap.error(f"no fold predictions found for {args.model} under {PRED}")
+
     labels, fmap = labels_and_fmap()
     ids = labels.index
     ens, frames = {}, {}
     fold_rows, integrity = [], {"models": {}, "files": 0, "ensemble_rows": 0}
-    for name in MODELS:
+    for name in models:
         f, r, fr = load_model(name, ids)
         e = pd.DataFrame({"y_pred": f, "y_pred_rev": r,
                           "y_true": labels.ddg}).loc[ids]
@@ -166,7 +181,7 @@ def main() -> int:
             z["mae"] = float(np.abs(z.y_pred - e.ddg).mean()) \
                 if "y_pred" in z else None
         fold_rows.extend(fr)
-    integrity["ensemble_rows"] = len(MODELS) * 669
+    integrity["ensemble_rows"] = len(models) * 669
     (OUT / "s669_integrity_check.json").write_text(
         json.dumps(integrity, indent=2), encoding="utf-8")
 
@@ -223,8 +238,8 @@ def main() -> int:
 
     # all ordered pairs
     comps = []
-    for ref in MODELS:
-        for name in MODELS:
+    for ref in models:
+        for name in models:
             if name == ref:
                 continue
             c = {"candidate": name, "reference": ref}
@@ -257,7 +272,7 @@ def main() -> int:
 
     out = {"n_records": len(labels),
            "n_families": int(labels.homology_group_id.nunique()),
-           "n_models": len(MODELS),
+           "n_models": len(models),
            "metrics": met.to_dict(orient="records"),
            "integrity": integrity,
            "note": ("S669 labels used only for evaluation after predictions "

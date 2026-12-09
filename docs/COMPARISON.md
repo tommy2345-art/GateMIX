@@ -48,17 +48,22 @@ GateMIX reverse: PCC 0.5640, MAE 0.9578 (DDGemb reports 0.52 / 0.99; PROSTATA do
 
 ## 4. Why Total PCC is higher than Direct PCC
 
-This is a property of the protocol, not evidence that individual predictions improve. A model that predicts the sign correctly on average gains correlation from the widened distribution:
+This is a property of the protocol, not evidence that individual predictions improve. Take three mutations whose predictions are anti-correlated with the measurements only because of a mean shift:
 
 | Mutation | measured | predicted |
 |---|---:|---:|
 | forward 1 | −3 | −2 |
 | forward 2 | −2 | −3 |
-| single-direction PCC | | **0.00** |
-| with reverse of the same predictions | +3, +2 | +2, +3 |
-| Total PCC | | **0.91** |
+| forward 3 | −1 | −2 |
+| **Direct PCC (n = 3)** | | **0.00** |
+| reverse rows (same models, swapped) | +3, +2, +1 | +2, +3, +2 |
+| **Total PCC (n = 6)** | | **0.91** |
 
-MAE is identical in both views (1.00) because the reverse rows are exact mirrors. The lesson: report Direct and Total together, never Total alone.
+Direct MAE = Total MAE = 1.00: the errors are unchanged, only the correlation moves. The reverse rows are exact mirrors, so the concatenated distribution is symmetric about zero and the sign information dominates the variance.
+
+(Two points are not enough to make this point: any two distinct points have |PCC| = 1. That is why three rows are used here.)
+
+The lesson: report Direct and Total together, never Total alone.
 
 ## 5. What the comparison supports — and what it does not
 
