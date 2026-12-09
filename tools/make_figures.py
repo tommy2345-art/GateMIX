@@ -48,11 +48,15 @@ def main() -> int:
     mae = float(np.abs(p - y).mean())
     pcc = float(np.corrcoef(p, y)[0, 1])
     scc = float(pd.Series(p).corr(pd.Series(y), method="spearman"))
-    ref = json.loads(MET.read_text(encoding="utf-8"))["s669"]
+    ref = json.loads(MET.read_text(encoding="utf-8"))["s669"]["direct"]
     assert abs(mae - ref["mae"]) < 5e-4, (mae, ref["mae"])
     assert abs(pcc - ref["pcc"]) < 5e-4, (pcc, ref["pcc"])
     assert abs(scc - ref["scc"]) < 5e-4, (scc, ref["scc"])
-    print(f"metrics ok: MAE {mae:.4f} PCC {pcc:.4f} SCC {scc:.4f}")
+    total_pcc = float(np.corrcoef(np.concatenate([p, r]),
+                                  np.concatenate([y, -y]))[0, 1])
+    total_ref = json.loads(MET.read_text(encoding="utf-8"))["s669"]["total"]
+    assert abs(total_pcc - total_ref["pcc"]) < 5e-4, (total_pcc, total_ref["pcc"])
+    print(f"metrics ok: MAE {mae:.4f} PCC {pcc:.4f} SCC {scc:.4f} TotalPCC {total_pcc:.4f}")
 
     # 1. predicted vs measured -------------------------------------------------
     fig, ax = plt.subplots(figsize=(6.2, 5.6))

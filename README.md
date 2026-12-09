@@ -48,13 +48,27 @@ Full architecture details, including the gate variant that is *not* released, ar
 |---:|---:|---:|---:|---:|
 | 0.9535 | 0.5644 | 0.5731 | 0.9404 | 1.0585 |
 
-**S669 (external, five-fold ensemble)**
+**S669 — direct / reverse / total (the protocol used by DDGemb and by the S669 benchmark paper)**
 
-| MAE | PCC | SCC | Anti-MAE | `anti_ratio` | family macro |
-|---:|---:|---:|---:|---:|---:|
-| 0.9532 | 0.5616 | 0.6124 | 0.0871 | 0.0534 | 1.1582 |
+| view | records | MAE | RMSE | PCC | SCC |
+|---|---:|---:|---:|---:|---:|
+| Direct | 669 | 0.9532 | 1.3739 | 0.5616 | 0.6124 |
+| Reverse | 669 | 0.9578 | 1.3784 | 0.5640 | 0.6125 |
+| **Total** | **1338** | **0.9555** | 1.3762 | **0.6953** | 0.7236 |
 
-`anti_ratio = Σ|p_forward + p_reverse| / Σ(|p_forward| + |p_reverse|)`. Because ΔΔG(A→B) = −ΔΔG(B→A), a small value means the model is self-consistent when the mutation direction is reversed. A correlation between forward and reverse predictions is **not** a substitute: it stays near −1 even when the two directions differ by a scale factor.
+Reverse is a genuine second forward pass with wild type and mutant swapped (sequence, local slice, LLR and the sign-flipped priors), not a copy of the forward prediction with a minus sign. The 1338 total rows come from 669 experiments, so they are not independent samples; the total view is for comparability, the direct view is the one to quote for accuracy.
+
+Antisymmetry on the same run: Anti-MAE 0.0871, `anti_ratio` 0.0534, corr(forward, reverse) −0.9934. `anti_ratio = Σ|p_forward + p_reverse| / Σ(|p_forward| + |p_reverse|)`; a small value means the two directions cancel, which a correlation alone does **not** show.
+
+### Against published methods on S669
+
+| method | Direct PCC | Total PCC | Direct MAE | Total MAE |
+|---|---:|---:|---:|---:|
+| PROSTATA | 0.49 | 0.65 | 1.00 | 1.00 |
+| DDGemb | 0.53 | 0.68 | 0.99 | 0.99 |
+| **GateMIX-Prior** | **0.5616** | **0.6953** | **0.9532** | **0.9555** |
+
+Two caveats, both material. Published values are the two-decimal aggregates from the DDGemb paper (Table 2); no per-sample predictions were released, so this is a cross-paper comparison, not a paired test, and no significance claim is made. The benchmark data itself is the official DDGemb release — `data/tables/S669.tsv` columns 1–5 are byte-equal to it, and the FASTA hashes match (see `results/official_data_provenance.json`), so both models are scored on the same 669 mutations.
 
 All numbers are in [results/m4_metrics.json](results/m4_metrics.json).
 

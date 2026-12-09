@@ -1,0 +1,36 @@
+{
+  "source": "https://ddgemb.biocomp.unibo.it/datasets/",
+  "retrieved": "2026-12-09",
+  "files": {
+    "S669.tsv": {
+      "sha256": "a992842bf8e30d4cc6714dc79cf6e4a9c1a63b57dc0eda8ad9720f7a586de043",
+      "bytes": 13910,
+      "rows": 669,
+      "unique_mutations": 652,
+      "note": "byte-identical to data/raw/ddgemb/S669.tsv in the internal archive"
+    },
+    "S2450.tsv": {
+      "sha256": "1dfc63c6b30797be07174e7f617f031c6bcd701aa62b01769d46d050c0454ae8",
+      "bytes": 54588,
+      "rows": 2450
+    },
+    "S669.fasta": {
+      "sha256_verified": true,
+      "sequences": 87
+    },
+    "S2450.fasta": {
+      "sha256_verified": true,
+      "sequences": 115
+    }
+  },
+  "field_alignment": {
+    "rows_compared": 669,
+    "position_match": 1.0,
+    "wt_match": 1.0,
+    "mt_match": 1.0,
+    "ddg_max_abs_diff": 0.0,
+    "protein_id_match_after_suffix_strip": 0.9716,
+    "ids_with_wt_suffix": 19
+  },
+  "conclusion": "The S669 and S2450 tables used here are the official DDGemb releases, not a re-derived variant. 19 official identifiers carry a 'WT<pos><mut>' suffix in the PDB column; the internal master keeps that suffix, which explains the 2.8% identifier mismatch when comparing raw strings."
+}

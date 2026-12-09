@@ -9,10 +9,25 @@
 | `data/tables/S2450_5Fold_Strict_more.tsv` | 2,450 | table with the physical-prior columns | same |
 | `data/tables/S669_Features_LLR.tsv` | 652 | external benchmark features | S669 release |
 | `data/tables/S669_more.tsv` | 669 | external benchmark with priors | S669 release |
-| `data/tables/S669.tsv` | 669 | external benchmark labels | S669 release |
+| `data/tables/S669.tsv` | 669 | external benchmark labels (+ one LLR column) | official DDGemb release |
 | `data/splits/verified_folds.tsv` | 2,450 | fold + homologous-family assignment | this project |
 | `data/splits/homology_groups.tsv` | 202 | family → representative sequence | this project |
 | `data/splits/outer_fold_assignments.tsv` | 2,450 | full assignment with labels | this project |
+
+## Verified against the official release
+
+On 2026-12-09 the four files at <https://ddgemb.biocomp.unibo.it/datasets/> were downloaded and compared with the copies used here:
+
+| File | Comparison |
+|---|---|
+| `S669.tsv` | SHA256 identical (`a992842b…`), 669 rows, 652 unique mutations |
+| `S2450.tsv` | SHA256 identical (`1dfc63c6…`), 2,450 rows |
+| `S669.fasta` | SHA256 identical, 87 sequences |
+| `S2450.fasta` | SHA256 identical, 115 sequences |
+
+Field-level alignment of the 669 S669 records: position, wild type and mutant match 1.0000, `ΔΔG` maximum absolute difference 0.0. Nineteen official identifiers carry a `WT<pos><mut>` suffix in the `PDB` column; the internal master keeps that suffix, which is why a raw string comparison matches 97.2 % until the suffix is stripped.
+
+Hashes and counts are stored in `results/official_data_provenance.json`. This means the benchmark is the official DDGemb release, not a re-derived variant — the comparison in the README is on the same 669 mutations.
 
 ## What is not included
 

@@ -2,6 +2,7 @@
   "model": "M4",
   "display_name": "GateMIX-Prior",
   "seed": 42,
+  "protocol": "S669 forward+reverse (1338 records), five-fold equal-weight ensemble",
   "s2450": {
     "n": 2450,
     "mae": 0.953453,
@@ -15,22 +16,46 @@
     "family_macro_mae": 1.058473
   },
   "s669": {
-    "n": 669,
-    "unique_mutations": 652,
-    "mae": 0.953208,
-    "pcc": 0.561624,
-    "scc": 0.612396,
-    "rmse": 1.373912,
-    "r2": 0.293687,
-    "bias": 0.240390,
-    "projected_mae": 0.954328,
-    "anti_mae": 0.087124,
-    "anti_ratio": 0.053422,
+    "direct": {
+      "n": 669,
+      "mae": 0.953207,
+      "rmse": 1.373912,
+      "pcc": 0.561624,
+      "scc": 0.612398,
+      "bias": 0.240390
+    },
+    "reverse": {
+      "n": 669,
+      "mae": 0.957802,
+      "rmse": 1.378399,
+      "pcc": 0.564024,
+      "scc": 0.612451,
+      "bias": -0.272957
+    },
+    "total": {
+      "n": 1338,
+      "mae": 0.955505,
+      "rmse": 1.376157,
+      "pcc": 0.695343,
+      "scc": 0.723605,
+      "bias": -0.016284
+    },
+    "projected": {
+      "n": 669,
+      "mae": 0.954328,
+      "rmse": 1.375015,
+      "pcc": 0.563730,
+      "scc": 0.613756
+    },
+    "antisymmetry": {
+      "anti_mae": 0.087124,
+      "anti_ratio": 0.053422,
+      "corr_forward_reverse": -0.993405,
+      "delta_signed": -0.016284
+    },
     "family_macro_mae": 1.158187,
     "protein_macro_mae": 1.227400,
-    "unique_mutation_mae": 0.963800,
-    "total_mae": 0.955505,
-    "total_pcc": 0.695343
+    "unique_mutation_mae": 0.963800
   },
-  "note": "Forward-direction metrics; S669 is a five-fold equal-weight ensemble. Family macro MAE uses 79 S669 families / 96 S2450 families."
+  "note": "Direct = 669 original records; Reverse = the same mutations with swapped WT/MT and negated labels; Total = the 1338 concatenated records. The 1338 rows are not independent experiments. Family macro MAE uses 79 S669 families / 96 S2450 families."
 }

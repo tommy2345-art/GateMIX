@@ -50,18 +50,26 @@ Missing values are carried by the mask and never silently imputed.
 | Set | Protocol | n |
 |---|---|---|
 | S2450 | five-fold out-of-fold, families held out | 2,450 |
-| S669 | five-fold ensemble (equal weight), external | 669 records / 652 unique mutations |
+| S669 direct | five-fold ensemble (equal weight), external | 669 records / 652 unique mutations |
+| S669 reverse | same models, wild type and mutant swapped | 669 |
+| S669 total | direct and reverse concatenated | 1,338 (not independent) |
 
-Metrics: MAE, PCC, SCC, projected MAE, family macro MAE, and antisymmetry diagnostics (`anti_mae`, `anti_ratio`).
+Metrics: MAE, RMSE, PCC, SCC, projected MAE, family macro MAE, and antisymmetry diagnostics (`anti_mae`, `anti_ratio`, corr(forward, reverse)).
 
 ## Performance
 
-| Set | MAE | PCC | SCC | family macro MAE |
+| Set | MAE | RMSE | PCC | SCC |
 |---|---:|---:|---:|---:|
-| S2450 | 0.9535 | 0.5644 | 0.5731 | 1.0585 |
-| S669 | 0.9532 | 0.5616 | 0.6124 | 1.1582 |
+| S2450 | 0.9535 | 1.2803 | 0.5644 | 0.5731 |
+| S669 direct | 0.9532 | 1.3739 | 0.5616 | 0.6124 |
+| S669 reverse | 0.9578 | 1.3784 | 0.5640 | 0.6125 |
+| S669 total | 0.9555 | 1.3762 | 0.6953 | 0.7236 |
 
-Subgroup behaviour on S669:
+The total view is the one used by DDGemb and by the S669 benchmark paper for cross-method comparison; the direct view is the accuracy on the original experimental records. Total PCC is higher than direct PCC by construction of the protocol (the concatenated distribution spans both signs), not because individual predictions improve.
+
+Antisymmetry: Anti-MAE 0.0871, `anti_ratio` 0.0534, corr(forward, reverse) −0.9934, signed delta −0.016.
+
+Subgroup behaviour on S669 (direct):
 
 | Subset | n | MAE |
 |---|---:|---:|
