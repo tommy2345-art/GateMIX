@@ -100,6 +100,7 @@ The missing-pLDDT subset is small and not exchangeable with the rest; treat the 
 5. No calibrated uncertainty; the output is a point estimate.
 6. Performance on enzymes with few homologues is untested.
 7. Predictions are compressed towards zero (predicted SD 0.90 vs measured 1.63), so large destabilising effects are under-predicted.
+8. **The margin over the strongest linear baseline is small**: MAE 0.9532 vs 0.9550 for C4P-GR (+0.19 %), which does not establish that the deep architecture is worth its complexity on this benchmark.
 
 ## Maintenance
 
